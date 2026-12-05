@@ -1,0 +1,24 @@
+name: 'ElNeMeR Dockerfile Security & Layer Auditor'
+author: 'Eng. Mahmoud Bek ElNemer'
+description: 'Scores Dockerfiles (0-100) in CI for root container risks, unpinned :latest tags, ADD misuse, and apt cache bloat.'
+branding:
+  icon: 'box'
+  color: 'purple'
+inputs:
+  dockerfile:
+    description: 'Path to Dockerfile'
+    required: false
+    default: 'Dockerfile'
+  min-score:
+    description: 'Minimum passing security score (0-100)'
+    required: false
+    default: '75'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run ElNeMeR Dockerfile Security & Layer Auditor
+      shell: bash
+      env:
+        INPUT_DOCKERFILE: ${{ inputs.dockerfile }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+      run: python3 "${{ github.action_path }}/entrypoint.py"
